@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from .models import Product, Order, OrderItem
 from .serializers import ProductSerializer, UserRegisterSerializer, OrderItemSerializer, OrderSerializer
 from rest_framework import viewsets, status
-from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.permissions import IsAdminUser, IsAuthenticated, AllowAny
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
@@ -22,6 +22,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         return [p() for p in permission_classes]
     
 class RegisterAPIView(APIView):
+    permission_classes = [AllowAny]
     def post(self, request):
         serializer = UserRegisterSerializer(data=request.data)
         if serializer.is_valid():
